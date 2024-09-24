@@ -3,6 +3,7 @@ A full guide how to set everything up can be found [here](https://leaderboard.ca
 Create a conda environment by executing:
 ```bash
 conda env create -f environment.yml --prefix .carlasg
+conda activate .carlasg/
 ```
 
 Download [CARLA leaderboard release](https://leaderboard-public-contents.s3.us-west-2.amazonaws.com/CARLA_Leaderboard_2.0.tar.xz), and [ScenarioLogs](https://leaderboard-logs.s3.us-west-2.amazonaws.com/ScenarioLogs.zip), you can do it by executing:
