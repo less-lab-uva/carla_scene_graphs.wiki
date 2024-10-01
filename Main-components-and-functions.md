@@ -3,7 +3,7 @@ The SGG is broken into several components:
 
 ## Main components
 * The Scene Graph Generator (SGG) [carla_sgg/sgg.py](../../blob/main/carla_sgg/sgg.py)
-  * Generates the "base SG" - the most semantically rich scene graph
+  * Generates the "base SG" - the most semantically rich scene graph. See [methods](#the-scene-graph-generator-sgg) below.
 * The Scene Graph Abstractor (SGA) [carla_sgg/sgg_abstractor.py](../../blob/main/carla_sgg/sgg_abstractor.py)
   * Functions for _abstracting_ the base SG into forms more applicable to the given task. See the [Abstractions](../Abstractions) wiki page for more information about the different abstractions available.
 
