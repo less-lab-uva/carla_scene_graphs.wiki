@@ -67,3 +67,31 @@ This can either be a dictionary as shown below, or an instance of [carla.Vehicle
             }
             sg = sgg.generate_graph_for_frame(frame, ego_control)
 ```
+## The Scene Graph Abstractor
+The scene graph abstractor takes in the base scene graph (`sg`) produced by the `generate_graph_for_frame` [function](#generating-the-sg) and constructs a higher-order abstraction of the graph data. See the [Abstractions](../Abstractions) page for more information about each of these abstractions.
+
+### The most-used abstraction: RoadScene2Vec + Junctions
+The most-used abstraction is inspired by the [RoadScene2Vec](https://github.com/AICPS/roadscene2vec) (RSV) framework. 
+The original RSV work focused on generating SGs from arbitrary real-world image data, which limited its ability to reason about road structure.
+We extend the RSV framework to include richer road information including junctions, roads, and lanes.
+
+In addition to the SG, the method takes in a set of proximity thresholds, directional thresholds, proximity relations, and directional relations. These do not have to be specified; if omitted the [default values](#defaults) will be used instead. These parameters are specified in the same manner as the original [RSV work](https://github.com/AICPS/roadscene2vec/blob/main/roadscene2vec/config/scenegraph_extraction_config.yaml).
+```python
+process_to_junction_rsv(sg, proximity_thresholds=None, directional_thresholds=None, proximity_relations=None, directional_relations=None)
+```
+
+#### Defaults:
+```python
+DEFAULT_PROXIMITY_THRESHOLDS = [['safety_hazard', 2], ['near_coll',4],['super_near',7],['very_near',10],['near',16],['visible',25]]
+DEFAULT_DIRECTIONAL_THRESHOLDS = [['inDFrontOf',[[45,90],[90,135]]], ['inSFrontOf',[[0,45],[135,180]]], ['atDRearOf',[[225,270],[270,315]]], ['atSRearOf',[[180,225],[315,360]]]]
+DEFAULT_PROXIMITY_RELATIONS = [['ego', 'person', 25], ['ego', 'bicycle', 25], ['ego', 'car', 25], ['ego', 'motorcycle', 25], ['ego', 'airplane', 25], ['ego', 'bus', 25], ['ego', 'train', 25], ['ego', 'truck', 25], ['ego', 'boat', 25], ['ego', 'traffic light', 25], ['ego', 'fire hydrant', 25], ['ego', 'street sign', 25], ['ego', 'stop sign', 25], ['ego', 'parking meter', 25], ['ego', 'bench', 25]]
+DEFAULT_DIRECTIONAL_RELATIONS = [['ego', 'person', 25], ['ego', 'bicycle', 25], ['ego', 'car', 25], ['ego', 'motorcycle', 25], ['ego', 'airplane', 25], ['ego', 'bus', 25], ['ego', 'train', 25], ['ego', 'truck', 25], ['ego', 'boat', 25], ['ego', 'traffic light', 25], ['ego', 'fire hydrant', 25], ['ego', 'street sign', 25], ['ego', 'stop sign', 25], ['ego', 'parking meter', 25], ['ego', 'bench', 25]]
+```
+
+### Several default helper abstractions
+* `entities(sg)`
+  * Abstracts to lanes and other entities without including any relationships
+* `semgraph(sg)`
+  * Abstracts to entities without including any relationships
+* `semgraphrel(sg)`
+  * Abstracts to entities (excluding lanes) including their default relationships 
