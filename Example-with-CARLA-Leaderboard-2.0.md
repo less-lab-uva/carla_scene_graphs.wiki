@@ -20,7 +20,13 @@ conda env create -f environment.yml --prefix .carlasg
 conda activate .carlasg/
 ```
 
-3. Update the environment variable paths inside the `.env` file. After that, source the environment variables by executing:
+3. Create an environment file `.env` and Update the following environment variable paths: 
+```
+CARLA_SGG_DIR={Absolute_path}/carla_scene_graphs/carla_sgg/
+CARLA_9_14_DIR={Absolute_path}/carla_scene_graphs/leaderboard2/CARLA_Leaderboard_20/
+LEADERBOARD2_DIR={Absolute_path}/carla_scene_graphs/leaderboard2/
+```
+After that, source the environment variables by executing:
 ```bash
 source .env
 ```
